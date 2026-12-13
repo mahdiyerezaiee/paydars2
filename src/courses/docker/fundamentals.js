@@ -1,0 +1,123 @@
+export const fundamentals = [
+  {
+    id: "basic-commands",
+    title: "دستورهای پایهٔ Docker",
+    en: "Docker Basic Commands",
+    icon: "code",
+    color: "lavender",
+    minutes: 35,
+    description: "تفاوت image و کانتینر را ببین و اولین کانتینر آزمایشی را اجرا و بررسی کن.",
+    lessons: [
+      {
+        id: "image-container",
+        title: "از image تا کانتینر",
+        text: "image فایل‌ها و تنظیمات موردنیاز برای ساخت کانتینر را دارد. کانتینر نمونه‌ای از همان image است که می‌تواند اجرا شود یا متوقف بماند. docker pull تصویر را دریافت می‌کند. در دستور زیر، 3.22 برچسب image آلپاین است.",
+        code: "docker version\ndocker pull alpine:3.22\ndocker image ls",
+      },
+      {
+        id: "status",
+        title: "اجرای اولین فرمان و بررسی وضعیت",
+        text: "دستور docker run کانتینر می‌سازد و فرمانش را اجرا می‌کند. وقتی فرایند اصلی تمام شود، کانتینر متوقف می‌شود. docker ps فقط نمونه‌های در حال اجرا را می‌آورد و docker ps -a موارد متوقف‌شده را هم نشان می‌دهد.",
+        code: "docker run --name docker-lab-hello alpine:3.22 echo hello-docker\ndocker ps\ndocker ps -a",
+      },
+      {
+        id: "inspect-cleanup",
+        title: "خروجی، جزئیات و حذف نمونهٔ آزمایشی",
+        text: "docker logs خروجی ثبت‌شده را می‌خواند. docker inspect جزئیات پیکربندی و وضعیت را نشان می‌دهد. پس از بررسی می‌توانی همان کانتینر متوقف‌شده را با نامش حذف کنی. image برای ساخت کانتینر بعدی باقی می‌ماند.",
+        code: 'docker logs docker-lab-hello\ndocker inspect --format "{{.State.ExitCode}}" docker-lab-hello\ndocker rm docker-lab-hello',
+      },
+    ],
+    exercise: {
+      title: "اجرای یک فرمان و پیدا کردن خروجی آن",
+      task: "کانتینری به نام docker-lab-message بساز که پیام practice-ok را چاپ کند. وضعیت، کد خروج و لاگ آن را ببین و در پایان همان کانتینر را حذف کن.",
+      hint: "برای پیدا کردن کانتینرهایی که پس از چاپ پیام خارج شده‌اند از docker ps -a استفاده کن.",
+      file: { filename: "docker-basic.sh", starter: "# Run one named container, inspect its result, and remove it.\n" },
+      solution: 'docker run --name docker-lab-message alpine:3.22 echo practice-ok\ndocker ps -a\ndocker logs docker-lab-message\ndocker inspect --format "{{.State.ExitCode}}" docker-lab-message\ndocker rm docker-lab-message',
+    },
+    quiz: [
+      ["کدام دستور کانتینرهای متوقف‌شده را هم نشان می‌دهد؟", ["docker ps -a", "docker image ls", "docker pull"], 0, "گزینهٔ -a فهرست را به کانتینرهای در حال اجرا محدود نمی‌کند."],
+      ["با حذف کانتینر متوقف‌شده توسط docker rm چه چیزی باقی می‌ماند؟", ["خود کانتینر", "Image استفاده‌شده", "همیشه فایل‌های داخل کانتینر"], 1, "حذف کانتینر، image محلی را حذف نمی‌کند."],
+    ],
+  },
+  {
+    id: "run",
+    title: "اجرای کانتینر و نگاشت پورت",
+    en: "Docker Run",
+    icon: "play",
+    color: "mint",
+    minutes: 40,
+    description: "یک وب‌سرور را در پس‌زمینه اجرا کن و از طریق پورت میزبان به آن برس.",
+    lessons: [
+      {
+        id: "foreground",
+        title: "اجرای تعاملی و اجرای پس‌زمینه",
+        text: "برای باز کردن شِل در یک کانتینر از -it استفاده کن. --rm کانتینر را پس از خروج حذف می‌کند. برای سرویس‌هایی که باید در حال اجرا بمانند، -d اجرا را از ترمینال جدا می‌کند.",
+        code: "docker run --rm -it alpine:3.22 sh",
+      },
+      {
+        id: "publish",
+        title: "پورت میزبان و پورت کانتینر",
+        text: "در دستور زیر، درخواست به پورت ۸۰۸۰ روی آدرس محلی میزبان به پورت ۸۰ کانتینر می‌رسد. پس از اجرا، http://localhost:8080 را در مرورگر همان سیستم باز کن. ذکر آدرس 127.0.0.1 پورت را به رابط محلی میزبان متصل می‌کند.",
+        code: "docker run -d --name docker-lab-web -p 127.0.0.1:8080:80 nginx:alpine\ndocker port docker-lab-web",
+        reference: { url: "https://docs.docker.com/reference/cli/docker/container/run/", label: "گزینه‌های docker run در مستندات Docker" },
+      },
+      {
+        id: "exec-stop",
+        title: "فرمان داخل سرویس و توقف آن",
+        text: "docker exec یک فرایند جدید در کانتینر موجود و در حال اجرا راه می‌اندازد. برای بررسی Nginx، تنظیماتش را با nginx -t بررسی کن. پس از تمرین سرویس نام‌دار خودت را متوقف و حذف کن تا پورت آزاد شود.",
+        code: "docker exec docker-lab-web nginx -t\ndocker logs --tail 10 docker-lab-web\ndocker stop docker-lab-web\ndocker rm docker-lab-web",
+      },
+    ],
+    exercise: {
+      title: "وب‌سرور آزمایشی روی پورت ۸۰۹۰",
+      task: "Nginx را با نام docker-lab-site اجرا کن و پورت ۸۰۹۰ میزبان را به پورت ۸۰ کانتینر نگاشت کن. از مرورگر یا پیش‌نمایش پورت آزمایشگاه پاسخ را بررسی کن و سپس کانتینر را متوقف و حذف کن.",
+      hint: "ترتیب مقدار -p به‌شکل آدرس میزبان، پورت میزبان و پورت کانتینر است.",
+      file: { filename: "docker-run.sh", starter: "# Publish a local port and verify the mapping before cleanup.\n" },
+      solution: "docker run -d --name docker-lab-site -p 127.0.0.1:8090:80 nginx:alpine\ndocker port docker-lab-site\n# Check http://localhost:8090 on the host.\ndocker stop docker-lab-site\ndocker rm docker-lab-site",
+    },
+    quiz: [
+      ["در نگاشت 127.0.0.1:8090:80، پورت میزبان کدام است؟", ["۸۰", "۸۰۹۰", "۱۲۷"], 1, "بعد از آدرس، ابتدا پورت میزبان و سپس پورت کانتینر قرار می‌گیرد."],
+      ["برای اجرای فرمان در کانتینر موجود و روشن از چه دستوری استفاده می‌کنی؟", ["docker inspect", "docker exec", "docker pull"], 1, "exec در کانتینر فعال یک فرایند جدا اجرا می‌کند."],
+    ],
+  },
+  {
+    id: "environment",
+    title: "متغیرهای محیطی کانتینر",
+    en: "Docker Environment Variables",
+    icon: "folder",
+    color: "yellow",
+    minutes: 30,
+    description: "تنظیماتی مثل نام برنامه را هنگام اجرا، بدون ساخت دوبارهٔ image، وارد کن.",
+    lessons: [
+      {
+        id: "env-flag",
+        title: "پیکربندی در زمان اجرا",
+        text: "اگر برنامه یک متغیر محیطی را می‌خواند، آن را با -e به کانتینر بده. در این مثال printenv داخل کانتینر مقدار APP_MODE را چاپ می‌کند. از همان image می‌توانی با مقدار دیگری نمونهٔ جدید بسازی.",
+        code: "docker run --rm -e APP_MODE=practice alpine:3.22 printenv APP_MODE",
+      },
+      {
+        id: "env-file",
+        title: "خواندن چند تنظیم از فایل",
+        text: "در پوشهٔ تمرین فایلی به نام lab.env بساز و دو خط زیر را در آن قرار بده. هر خط یک کلید و مقدار دارد. سپس هنگام docker run نام فایل را با --env-file بده. این روش برای تنظیمات غیرمحرمانهٔ تمرین مناسب است.",
+        code: "APP_MODE=practice\nAPP_REGION=local",
+      },
+      {
+        id: "verify-env",
+        title: "بررسی مقداری که برنامه می‌بیند",
+        text: "مسیر lab.env نسبت به پوشهٔ میزبان است. برنامهٔ داخل کانتینر فقط متغیرهای ورودی را دریافت می‌کند و نیازی ندارد خود فایل را بخواند. برای مثال‌ها از مقادیر ساختگی استفاده کن.",
+        code: "docker run --rm --env-file ./lab.env alpine:3.22 printenv APP_REGION",
+      },
+    ],
+    exercise: {
+      title: "یک image با دو حالت اجرا",
+      task: "دو بار از alpine:3.22 کانتینر بساز و متغیر APP_MODE را یک بار روی demo و یک بار روی test بگذار. در هر اجرا مقدار همان متغیر را چاپ کن.",
+      hint: "پرچم -e باید پیش از نام image بیاید و فرمان پس از نام image نوشته می‌شود.",
+      file: { filename: "docker-env.sh", starter: "# Print APP_MODE twice with different values.\n" },
+      solution: "docker run --rm -e APP_MODE=demo alpine:3.22 printenv APP_MODE\ndocker run --rm -e APP_MODE=test alpine:3.22 printenv APP_MODE",
+    },
+    quiz: [
+      ["کدام پرچم یک متغیر محیطی را هنگام ساخت کانتینر تنظیم می‌کند؟", ["-p", "-e", "-d"], 1, "-e مقدار را به محیط فرایند کانتینر می‌فرستد."],
+      ["در docker run --env-file ./lab.env، فایل کجا خوانده می‌شود؟", ["روی میزبان از مسیر داده‌شده", "درون image قبل از ساخت", "روی رجیستری"], 0, "Docker CLI مسیر فایل را روی میزبان می‌خواند."],
+    ],
+  },
+]
