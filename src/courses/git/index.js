@@ -26,6 +26,7 @@ weeks[0].help = {
 export default {
   id: "git",
   title: "آموزش گیت و GitHub",
+  seoTitle: "آموزش گیت و گیت‌هاب (Git و GitHub) به فارسی",
   shortTitle: "Git",
   icon: "branch",
   color: "peach",

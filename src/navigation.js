@@ -1,9 +1,9 @@
 import { defaultCourse, findCourse } from "./courses/index.js"
 
-export const catalogHref = "#/courses"
+export const catalogHref = "/"
 
 export function courseHref(course, page = "home", weekId) {
-  const base = catalogHref + "/" + course.id
+  const base = "/courses/" + course.id
   if (page === "week") return base + "/weeks/" + weekId
   return page === "home" ? base : base + "/" + page
 }
@@ -15,21 +15,34 @@ function courseRoute(course, page = "home", weekId) {
   }
   if (page === "project" && course.project) return { course, page }
   if (page === "playground" && course.playground) return { course, page }
-  return { course, page: "home" }
+  if (page === "home") return { course, page }
+  return { page: "not-found" }
 }
 
-export function readRoute(hash) {
-  if (!hash || hash === catalogHref) return { page: "catalog" }
+export function readRoute(pathname) {
+  const path = pathname.replace(/\/$/, "") || "/"
+  if (path === catalogHref) return { page: "catalog" }
 
-  const match = /^#\/courses\/([a-z0-9-]+)(?:\/(project|playground|weeks\/([a-z0-9-]+)))?$/.exec(hash)
+  const match = /^\/courses\/([a-z0-9-]+)(?:\/(project|playground|weeks\/([a-z0-9-]+)))?$/.exec(path)
   if (match) {
     const [, id, section, weekId] = match
     const course = findCourse(id)
-    return course ? courseRoute(course, weekId ? "week" : section, weekId) : { page: "catalog" }
+    if (course) return courseRoute(course, weekId ? "week" : section, weekId)
   }
 
+  return { page: "not-found" }
+}
+
+export function legacyHref(hash) {
+  if (hash === "#/courses") return catalogHref
+  if (hash.startsWith("#/courses/") && readRoute(hash.slice(1)).course) return hash.slice(1).replace(/\/$/, "")
+  if (!defaultCourse) return null
+  if (hash === "#home") return courseHref(defaultCourse)
+  if (hash === "#project" && defaultCourse.project) return courseHref(defaultCourse, "project")
+  if (hash === "#playground" && defaultCourse.playground) return courseHref(defaultCourse, "playground")
   const legacyWeek = /^#week-(\d+)$/.exec(hash)
-  if (legacyWeek) return courseRoute(defaultCourse, "week", legacyWeek[1])
-  if (hash === "#project" || hash === "#playground") return courseRoute(defaultCourse, hash.slice(1))
-  return courseRoute(defaultCourse)
+  if (legacyWeek && defaultCourse.weeks.some((week) => String(week.id) === legacyWeek[1])) {
+    return courseHref(defaultCourse, "week", legacyWeek[1])
+  }
+  return null
 }

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 
-function readProgress(course, key) {
-  const initial = { completed: [], project: [], drafts: {}, last: course.weeks[0]?.id }
+function readProgress(initial, key) {
   try {
     const saved = JSON.parse(localStorage.getItem(key))
     if (!saved) return initial
@@ -18,15 +17,23 @@ function readProgress(course, key) {
 
 export function useCourseProgress(course, weekId) {
   const key = course.storage?.key ?? "pylearn.course." + course.id + ".v1"
-  const [progress, setProgress] = useState(() => readProgress(course, key))
+  const [initial] = useState(() => ({ completed: [], project: [], drafts: {}, last: course.weeks[0]?.id }))
+  const [saved, setSaved] = useState(null)
+  const progress = saved ?? initial
 
   useEffect(() => {
-    if (weekId !== undefined) setProgress((state) => ({ ...state, last: weekId }))
-  }, [weekId])
+    const restored = readProgress(initial, key)
+    setSaved(weekId === undefined ? restored : { ...restored, last: weekId })
+  }, [initial, key, weekId])
 
   useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(progress)) } catch { /* Storage may be disabled. */ }
-  }, [key, progress])
+    if (!saved) return
+    try { localStorage.setItem(key, JSON.stringify(saved)) } catch { /* Storage may be disabled. */ }
+  }, [key, saved])
+
+  function setProgress(update) {
+    setSaved((previous) => update(previous ?? initial))
+  }
 
   function saveDraft(draftKey, code) {
     setProgress((state) => ({ ...state, drafts: { ...state.drafts, [draftKey]: code } }))

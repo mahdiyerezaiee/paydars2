@@ -20,6 +20,7 @@ weeks[0].help = {
 export default {
   id: "docker",
   title: "آموزش Docker",
+  seoTitle: "آموزش داکر (Docker) و Docker Compose به فارسی",
   shortTitle: "Docker",
   icon: "package",
   color: "lavender",

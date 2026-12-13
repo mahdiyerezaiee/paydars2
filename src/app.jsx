@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 import { Icon } from "./icons.jsx"
-import { readRoute } from "./navigation.js"
+import { catalogHref } from "./navigation.js"
 import { useCourseProgress } from "./course-progress.js"
 import { CourseHome } from "./components/course-home.jsx"
 import { Progress, ReferenceLink, Sidebar } from "./components/course-nav.jsx"
@@ -61,23 +61,19 @@ function CourseApp({ course, page, week }) {
   </>
 }
 
-export function App() {
-  const [hash, setHash] = useState(() => window.location.hash)
-  const route = readRoute(hash)
-
-  useEffect(() => {
-    const navigate = () => setHash(window.location.hash)
-    window.addEventListener("hashchange", navigate)
-    return () => window.removeEventListener("hashchange", navigate)
-  }, [])
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    document.title = route.course ? "پای‌درس | " + route.course.title : "پای‌درس | آموزش برنامه‌نویسی به فارسی"
-  }, [hash, route.course])
+export function App({ route }) {
+  const content = route.course
+    ? <CourseApp key={route.course.id} {...route}/>
+    : route.page === "catalog" ? <Landing/> : <main id="main" tabIndex="-1">
+      <section className="content-card">
+        <h1>صفحه پیدا نشد</h1>
+        <p>برای دیدن دوره‌ها به صفحهٔ اصلی پای‌درس برگرد.</p>
+        <a className="button primary" href={catalogHref}>صفحهٔ اصلی</a>
+      </section>
+    </main>
 
   return <>
     <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main").focus() }}>رفتن به محتوا</a>
-    {route.page === "catalog" ? <Landing/> : <CourseApp key={route.course.id} {...route}/>}
+    {content}
   </>
 }

@@ -77,6 +77,7 @@ weeks[0].help = {
 export default {
   id: "python",
   title: "آموزش پایتون",
+  seoTitle: "آموزش پایتون مقدماتی به فارسی با تمرین و پروژه",
   shortTitle: "CS50P",
   icon: "code",
   color: "mint",
