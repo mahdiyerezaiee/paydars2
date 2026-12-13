@@ -5,10 +5,16 @@ import { catalogHref, courseHref } from "./navigation.js"
 export function pageMetadata({ page, course, week }) {
   if (!course) {
     if (page === "not-found") return { title: "صفحه پیدا نشد | پای‌درس", noindex: true }
+    if (page === "roadmap") return {
+      title: "نقشهٔ راه تعاملی مهندسی هوش مصنوعی | پای‌درس",
+      name: "نقشهٔ راه مهندسی هوش مصنوعی",
+      description: "مسیر یادگیری مهندسی هوش مصنوعی به فارسی با تمرین، منابع و ثبت پیشرفت. از Python و FastAPI تا LLM، RAG، ارزیابی و استقرار.",
+      image: landingArt,
+    }
     return {
-      title: "پای‌درس | آموزش برنامه‌نویسی،  پایتون، گیت و Docker",
+      title: "پای‌درس | نقشهٔ راه مهندسی هوش مصنوعی به فارسی",
       name: "پای‌درس",
-      description: "دوره‌های فارسی پایتون، گیت و GitHub و Docker در پای‌درس. یادگیری قدم‌به‌قدم با مثال، تمرین، آزمون و پروژهٔ عملی.",
+      description: "مسیر پروژه‌محور مهندسی هوش مصنوعی در پای‌درس. از دوره‌های فارسی پایتون، Git، FastAPI و Docker شروع کن و گام‌های بعدی یادگیری را ببین.",
       image: landingArt,
     }
   }
@@ -52,6 +58,15 @@ export function structuredData(route, metadata, origin, pathname) {
   }
 
   const url = origin + pathname
+  if (route.page === "roadmap") return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: metadata.name,
+    description: metadata.description,
+    url,
+    inLanguage: "fa",
+    isPartOf: { "@type": "WebSite", name: "پای‌درس", url: site },
+  }
   const { course } = route
   const trail = [["پای‌درس", site], [course.title, origin + courseHref(course)]]
   if (route.page !== "home") trail.push([metadata.name, url])

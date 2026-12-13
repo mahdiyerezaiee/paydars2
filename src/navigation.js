@@ -1,6 +1,7 @@
 import { defaultCourse, findCourse } from "./courses/index.js"
 
 export const catalogHref = "/"
+export const roadmapHref = "/roadmap"
 
 export function courseHref(course, page = "home", weekId) {
   const base = "/courses/" + course.id
@@ -22,6 +23,7 @@ function courseRoute(course, page = "home", weekId) {
 export function readRoute(pathname) {
   const path = pathname.replace(/\/$/, "") || "/"
   if (path === catalogHref) return { page: "catalog" }
+  if (path === roadmapHref) return { page: "roadmap" }
 
   const match = /^\/courses\/([a-z0-9-]+)(?:\/(project|playground|weeks\/([a-z0-9-]+)))?$/.exec(path)
   if (match) {

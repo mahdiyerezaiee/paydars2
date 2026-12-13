@@ -2,11 +2,12 @@ import React from "react"
 import { renderToString } from "react-dom/server"
 import { App } from "./app.jsx"
 import { courses } from "./courses/index.js"
-import { catalogHref, courseHref, readRoute } from "./navigation.js"
+import { catalogHref, courseHref, readRoute, roadmapHref } from "./navigation.js"
 import { pageMetadata, structuredData } from "./seo.js"
 
 export const pagePaths = [
   catalogHref,
+  roadmapHref,
   ...courses.flatMap((course) => [
     courseHref(course),
     ...course.weeks.map((week) => courseHref(course, "week", week.id)),

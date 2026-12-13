@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./roadmap.css";
 @source "./";
 
 @theme {
@@ -102,13 +103,13 @@ main:focus { outline: 0; }
 .landing-header .landing-frame { @apply flex min-h-[72px] items-center justify-between gap-4; }
 .landing-brand { @apply inline-flex shrink-0 items-center gap-2.5 text-[23px] font-extrabold; }
 .landing-brand .brand-icon { @apply size-10 rounded-[13px]; }
-.landing-nav { @apply flex items-center gap-6 text-[13px] font-semibold; }
-.landing-nav button { @apply min-h-10 rounded-lg border-0 bg-transparent px-1 text-muted; }
-.landing-nav button:hover { @apply text-accent; }
+.landing-nav { @apply flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[13px] font-semibold; }
 .landing-nav a {
   @apply inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 text-accent;
 }
 .landing-nav a:hover { @apply bg-accent-soft; }
+.landing-nav a.landing-nav-text { @apply border-transparent px-2 text-muted; }
+.landing-nav a.landing-nav-text:hover { @apply text-accent; }
 .landing main { @apply pt-0; }
 .landing-hero {
   @apply grid min-h-[395px] grid-cols-[1fr_1.06fr] items-center gap-9 pt-10;
@@ -121,8 +122,8 @@ main:focus { outline: 0; }
   content: "";
   @apply inline-block h-0.5 w-5 shrink-0 rounded-full bg-[#9670ef];
 }
-.landing-hero h1 { @apply text-[clamp(36px,4.55vw,68px)] leading-[1.16] font-extrabold; }
-.landing-hero h1 span { @apply text-accent; }
+.landing-hero h1 { @apply text-[clamp(33px,4.4vw,55px)] leading-[1.25] font-extrabold; }
+.landing-hero h1 span { @apply block text-accent; }
 .landing-description { @apply mt-4 max-w-[395px] text-[16px] leading-[1.9] text-muted; }
 .landing .landing-start { @apply mt-6 min-h-12 px-5 text-[14px]; }
 .landing-art {
@@ -130,12 +131,19 @@ main:focus { outline: 0; }
   box-shadow: 0 16px 35px #4b2e761a;
 }
 .landing-art img { @apply absolute inset-0 block size-full object-cover; }
-.landing-catalog { @apply mt-14; }
+.landing-roadmap, .landing-catalog { @apply mt-14; }
 .landing-section-heading { @apply mb-5; }
 .landing-section-heading h2, .landing-method h2 {
   @apply scroll-mt-6 text-[clamp(25px,3vw,36px)] font-extrabold leading-tight;
 }
 .landing-section-heading p { @apply mt-1.5 text-[14px] text-muted; }
+.roadmap-stages { @apply grid list-none grid-cols-3 gap-3 p-0; }
+.roadmap-stage { @apply flex h-full min-w-0 flex-col items-start rounded-[20px] border border-line bg-white p-4; }
+.roadmap-stage:hover { @apply border-[#c9b8f0]; }
+.roadmap-step { @apply grid size-8 place-items-center rounded-full bg-accent-soft text-[13px] font-bold text-accent; }
+.roadmap-stage h3 { @apply mt-3 text-[17px] font-extrabold leading-snug; }
+.roadmap-stage p { @apply mt-2 text-[13px] leading-[1.85] text-muted; }
+.roadmap-courses { @apply mt-auto flex items-center gap-2 pt-4 text-[12px] font-bold text-accent; }
 .landing-course-list { @apply grid gap-4; }
 .landing-course-list.has-multiple { @apply grid-cols-2; }
 .landing-course {
@@ -171,7 +179,8 @@ main:focus { outline: 0; }
   .landing-hero { @apply min-h-0 gap-5 pt-7; }
   .landing-hero h1 { @apply text-[clamp(34px,5.25vw,48px)]; }
   .landing-description { @apply text-[14px]; }
-  .landing-catalog, .landing-method { @apply mt-9; }
+  .landing-roadmap, .landing-catalog, .landing-method { @apply mt-9; }
+  .roadmap-stages { @apply grid-cols-2; }
 }
 
 @media (max-width: 620px) {
@@ -180,17 +189,18 @@ main:focus { outline: 0; }
   .landing-brand { @apply gap-1.5 text-[20px]; }
   .landing-brand .brand-icon { @apply size-8 rounded-[10px]; }
   .landing-brand svg { @apply size-[18px]; }
-  .landing-nav { @apply gap-2.5 text-[12px]; }
-  .landing-nav button { @apply min-h-9; }
+  .landing-nav { @apply gap-x-1 text-[12px]; }
   .landing-nav a { @apply min-h-9 px-2; }
+  .landing-nav a.landing-nav-text { @apply px-1; }
   .landing-nav a svg { @apply size-3.5; }
   .landing-hero { @apply grid-cols-1 gap-5 pt-6; }
   .landing-intro { @apply py-0; }
-  .landing-hero h1 { @apply text-[clamp(36px,9.75vw,49px)]; }
+  .landing-hero h1 { @apply text-[clamp(31px,8.5vw,47px)]; }
   .landing-description { @apply mt-3; }
   .landing .landing-start { @apply mt-4; }
   .landing-art { @apply aspect-[1.68] rounded-[20px]; }
-  .landing-catalog, .landing-method { @apply mt-8; }
+  .landing-roadmap, .landing-catalog, .landing-method { @apply mt-8; }
+  .roadmap-stages { @apply grid-cols-1 gap-2.5; }
   .landing-course-list.has-multiple, .landing-course { @apply grid-cols-1 gap-0; }
   .landing-course-body { @apply p-3; }
   .landing-course-body h3 { @apply text-[22px]; }

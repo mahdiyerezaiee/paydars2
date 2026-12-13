@@ -7,6 +7,7 @@ import { Progress, ReferenceLink, Sidebar } from "./components/course-nav.jsx"
 import { CourseWeek } from "./components/course-week.jsx"
 import { CoursePlayground, CourseProject } from "./components/course-work.jsx"
 import { Landing } from "./components/landing.jsx"
+import { RoadmapPage } from "./components/roadmap.jsx"
 
 function CourseApp({ course, page, week }) {
   const [menu, setMenu] = useState(false)
@@ -64,7 +65,7 @@ function CourseApp({ course, page, week }) {
 export function App({ route }) {
   const content = route.course
     ? <CourseApp key={route.course.id} {...route}/>
-    : route.page === "catalog" ? <Landing/> : <main id="main" tabIndex="-1">
+    : route.page === "catalog" ? <Landing/> : route.page === "roadmap" ? <RoadmapPage/> : <main id="main" tabIndex="-1">
       <section className="content-card">
         <h1>صفحه پیدا نشد</h1>
         <p>برای دیدن دوره‌ها به صفحهٔ اصلی پای‌درس برگرد.</p>
